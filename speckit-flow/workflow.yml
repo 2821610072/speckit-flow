@@ -1,0 +1,21 @@
+id: speckit-flow
+steps:
+  - id: specify
+    skill: speckit-specify
+    produces: spec.md
+  - id: review-spec
+    review: spec.md
+    can_clarify: speckit-clarify
+  - id: plan
+    skill: speckit-plan
+    requires: [spec.md]
+    produces: plan.md
+  - id: review-plan
+    review: plan.md
+  - id: tasks
+    skill: speckit-tasks
+    requires: [spec.md, plan.md]
+    produces: tasks.md
+  - id: implement
+    skill: speckit-implement
+    requires: [spec.md, plan.md, tasks.md]
